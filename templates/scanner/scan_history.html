@@ -1,0 +1,140 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Scan History | SecureCode Analyzer{% endblock %}
+{% block page_heading %}Scan History{% endblock %}
+
+{% block content %}
+
+<div class="history-v3">
+
+    <section class="page-heading">
+        <span class="section-tag">ANALYSIS ACTIVITY CENTER</span>
+        <h1>Scan History</h1>
+        <p>Review previously analyzed Python files and their security status.</p>
+    </section>
+
+    <!-- HISTORY SUMMARY -->
+    <section class="history-summary-grid">
+
+        <article class="history-summary-card">
+            <span>Total Scans</span>
+            <strong>{{ scans|length }}</strong>
+            <small>Recorded analysis sessions</small>
+        </article>
+
+        <article class="history-summary-card">
+            <span>Scans With Issues</span>
+            <strong class="severity-high">{{ issues_count }}</strong>
+            <small>Scans that detected issues</small>
+        </article>
+
+        <article class="history-summary-card">
+            <span>Safe Scans</span>
+            <strong class="severity-low">{{ safe_count }}</strong>
+            <small>Scans with no detected issues</small>
+        </article>
+
+    </section>
+
+    <!-- HISTORY TABLE -->
+    <section class="history-table-panel">
+
+        <div class="history-table-heading">
+            <div>
+                <span class="section-tag">SCAN RECORDS</span>
+                <h2>Previous Analysis</h2>
+            </div>
+
+            <a href="{% url 'code_editor' %}" class="btn scanner-analyze-button">
+                + New Scan
+            </a>
+        </div>
+
+        <div class="history-filter">
+            <input
+                type="text"
+                id="historySearch"
+                placeholder="Search by file name or scan ID..."
+            >
+
+            <select id="historyStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="safe">Safe</option>
+                <option value="issues found">Issues Found</option>
+                <option value="error">Error</option>
+            </select>
+        </div>
+
+        <div class="history-table-wrapper">
+            <table class="history-table" id="historyTable">
+
+                <thead>
+                    <tr>
+                        <th>Scan ID</th>
+                        <th>File Name</th>
+                        <th>Date & Time</th>
+                        <th>Total Issues</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for scan in scans %}
+
+                    <tr>
+                        <td>#{{ scan.id }}</td>
+
+                        <td class="history-file-name">
+                            {{ scan.file_name }}
+                        </td>
+
+                        <td>{{ scan.created_at|date:"d M Y, h:i A" }}</td>
+
+                        <td>{{ scan.total_issues }}</td>
+
+                        <td>
+                            <span class="history-status
+                                {% if scan.status == 'Safe' %}history-safe
+                                {% elif scan.status == 'Issues Found' %}history-issues
+                                {% else %}history-error{% endif %}">
+                                {{ scan.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a
+                                href="{% url 'scan_results' %}?scan_id={{ scan.id }}"
+                                class="history-view-link"
+                            >
+                                View Results →
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="history-empty-cell">
+                            No scan records found. Start by scanning your Python code.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+        <p id="historyNoResults" class="history-no-results" hidden>
+            No matching scan records found.
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,126 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Code Scanner | SecureCode Analyzer{% endblock %}
+{% block page_heading %}Python Code Scanner{% endblock %}
+
+{% block content %}
+
+<div class="scanner-v3">
+
+    <section class="page-heading">
+        <span class="section-tag">STATIC SECURITY ANALYSIS</span>
+        <h1>Python Code Scanner</h1>
+        <p>Submit your Python source code to identify potential security vulnerabilities.</p>
+    </section>
+
+    <section class="scanner-banner">
+        <div class="scanner-banner-icon">⌘</div>
+        <div>
+            <span>SECURECODE ANALYSIS ENGINE</span>
+            <h2>Inspect Your Python Code</h2>
+            <p>Tokenization, AST parsing, basic semantic checks and vulnerability detection.</p>
+        </div>
+        <div class="scanner-engine-status">
+            <span></span> Engine Ready
+        </div>
+    </section>
+
+    <section class="scanner-editor-panel">
+
+        <div class="scanner-panel-heading">
+            <div>
+                <span class="section-tag">SOURCE CODE INPUT</span>
+                <h2>Code Analysis Workspace</h2>
+            </div>
+            <span class="scanner-language">PYTHON 3</span>
+        </div>
+
+        <form method="POST" action="{% url 'code_editor' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="scanner-upload-box">
+                <div class="scanner-upload-icon">↑</div>
+                <div>
+                    <h3>Upload Python File</h3>
+                    <p>Select a .py file from your computer (maximum 1 MB).</p>
+                </div>
+                <label for="python_file" class="scanner-upload-button">
+                    Choose File
+                </label>
+                <input
+                    type="file"
+                    id="python_file"
+                    name="python_file"
+                    accept=".py"
+                >
+                <span id="fileName" class="scanner-selected-file">No file selected</span>
+            </div>
+
+            <div class="scanner-editor-heading">
+                <label for="source_code">Paste Python Source Code</label>
+                <span id="characterCount">0 characters</span>
+            </div>
+
+            <div class="scanner-code-area">
+                <div class="scanner-code-toolbar">
+                    <span><i></i> main.py</span>
+                    <span>Python</span>
+                </div>
+
+                <textarea
+                    id="source_code"
+                    name="source_code"
+                    spellcheck="false"
+                    placeholder="# Paste your Python code here...
+
+def example():
+    password = 'change_me'
+    print('Hello SecureCode Analyzer')
+"
+                ></textarea>
+
+                <div class="scanner-editor-footer">
+                    <span>UTF-8</span>
+                    <span>Static Analysis Mode · No Code Execution</span>
+                </div>
+            </div>
+
+            <div class="scanner-form-actions">
+                <button type="button" id="clearCode" class="btn btn-secondary">
+                    Clear Editor
+                </button>
+                <button type="submit" class="btn scanner-analyze-button">
+                    Analyze Python Code →
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section class="scanner-info-grid">
+
+        <article class="scanner-info-card">
+            <span>01</span>
+            <h3>Lexical Analysis</h3>
+            <p>Extracts tokens from Python source code.</p>
+        </article>
+
+        <article class="scanner-info-card">
+            <span>02</span>
+            <h3>Syntax Analysis</h3>
+            <p>Builds and checks the Abstract Syntax Tree.</p>
+        </article>
+
+        <article class="scanner-info-card">
+            <span>03</span>
+            <h3>Security Detection</h3>
+            <p>Checks configured rules for potential vulnerabilities.</p>
+        </article>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,205 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Scan Results | SecureCode Analyzer{% endblock %}
+{% block page_heading %}Security Scan Results{% endblock %}
+
+{% block content %}
+
+<div class="results-page">
+
+    <!-- PAGE HEADER -->
+    <section class="page-heading">
+        <span class="section-tag">SECURITY ANALYSIS REPORT</span>
+        <h1>Scan Results</h1>
+        <p>Review Python source code analysis results and potential security vulnerabilities.</p>
+    </section>
+
+    {% if scan %}
+
+    <!-- SCAN SUMMARY -->
+    <section class="panel results-summary">
+
+        <div class="results-summary-heading">
+            <div>
+                <span class="section-tag">SCAN INFORMATION</span>
+                <h2>{{ scan.file_name }}</h2>
+                <p>Scan ID: #{{ scan.id }}</p>
+            </div>
+
+            <span class="dash-status status-{{ scan.status|slugify }}">
+                {{ scan.status }}
+            </span>
+        </div>
+
+        <div class="results-meta">
+            <div>
+                <span>Scan Date</span>
+                <strong>{{ scan.created_at|date:"d M Y, H:i" }}</strong>
+            </div>
+
+            <div>
+                <span>Total Tokens</span>
+                <strong>{{ scan.total_tokens }}</strong>
+            </div>
+
+            <div>
+                <span>AST Nodes</span>
+                <strong>{{ scan.total_ast_nodes }}</strong>
+            </div>
+
+            <div>
+                <span>Total Findings</span>
+                <strong>{{ scan.total_issues }}</strong>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SEVERITY STATISTICS -->
+    <section class="dash-stat-grid results-stat-grid">
+
+        <article class="dash-stat-card stat-red">
+            <div class="dash-stat-header">
+                <span>Critical</span>
+                <span class="dash-stat-icon">!</span>
+            </div>
+            <h3>{{ scan.critical_count }}</h3>
+            <p>Critical findings</p>
+        </article>
+
+        <article class="dash-stat-card stat-orange">
+            <div class="dash-stat-header">
+                <span>High</span>
+                <span class="dash-stat-icon">↑</span>
+            </div>
+            <h3>{{ scan.high_count }}</h3>
+            <p>High severity findings</p>
+        </article>
+
+        <article class="dash-stat-card stat-yellow">
+            <div class="dash-stat-header">
+                <span>Medium</span>
+                <span class="dash-stat-icon">◆</span>
+            </div>
+            <h3>{{ scan.medium_count }}</h3>
+            <p>Medium severity findings</p>
+        </article>
+
+        <article class="dash-stat-card stat-green">
+            <div class="dash-stat-header">
+                <span>Low</span>
+                <span class="dash-stat-icon">✓</span>
+            </div>
+            <h3>{{ scan.low_count }}</h3>
+            <p>Low severity findings</p>
+        </article>
+
+    </section>
+
+    <!-- FINDINGS -->
+    <section class="panel findings-panel">
+
+        <div class="dash-panel-heading">
+            <div>
+                <span class="section-tag">DETECTED SECURITY ISSUES</span>
+                <h2>Vulnerability Findings</h2>
+                <p>Review each finding and its suggested remediation.</p>
+            </div>
+
+            <a href="{% url 'reports' %}" class="btn btn-secondary">
+                View Reports
+            </a>
+        </div>
+
+        {% for finding in findings %}
+
+        <article class="finding-card">
+
+            <div class="finding-header">
+
+                <div class="finding-title">
+                    <span class="finding-rule">{{ finding.rule_id }}</span>
+                    <h3>{{ finding.name }}</h3>
+                </div>
+
+                <span class="severity-badge severity-{{ finding.severity|lower }}">
+                    {{ finding.severity }}
+                </span>
+
+            </div>
+
+            <div class="finding-location">
+                <span>Line Number</span>
+                <strong>{{ finding.line_number }}</strong>
+            </div>
+
+            <div class="finding-description">
+                <h4>Description</h4>
+                <p>{{ finding.description }}</p>
+            </div>
+
+            {% if finding.evidence %}
+            <div class="finding-evidence">
+                <h4>Detected Evidence</h4>
+                <code>{{ finding.evidence }}</code>
+            </div>
+            {% endif %}
+
+            <div class="finding-recommendation">
+                <span class="recommendation-icon">✓</span>
+                <div>
+                    <h4>Recommendation</h4>
+                    <p>{{ finding.recommendation }}</p>
+                </div>
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="results-empty">
+            <span class="results-empty-icon">✓</span>
+            <h3>No Configured Vulnerabilities Detected</h3>
+            <p>No findings were returned by the currently configured security rules for this scan.</p>
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- ACTIONS -->
+    <div class="results-actions">
+
+        <a href="{% url 'code_editor' %}" class="btn">
+            + New Scan
+        </a>
+
+        <a href="{% url 'scan_history' %}" class="btn btn-secondary">
+            View Scan History
+        </a>
+
+        <a href="{% url 'download_report' scan.id %}" class="btn btn-secondary">
+            Download PDF Report
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <!-- NO SCAN SELECTED -->
+    <section class="panel results-empty">
+        <span class="results-empty-icon">⌕</span>
+        <h2>No Scan Results Available</h2>
+        <p>Run a Python security scan to view its analysis results.</p>
+
+        <a href="{% url 'code_editor' %}" class="btn">
+            Start New Scan
+        </a>
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

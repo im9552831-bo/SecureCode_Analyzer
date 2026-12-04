@@ -1,0 +1,210 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | SecureCode Analyzer{% endblock %}
+{% block page_heading %}Security Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-v3">
+
+    <section class="dashboard-hero">
+        <div class="hero-shield">⬡</div>
+        <div class="hero-content">
+            <span class="section-tag">PYTHON SECURITY WORKSPACE</span>
+            <h1>SecureCode <span>Analyzer</span></h1>
+            <h3>Analyze · Detect · Protect</h3>
+            <p>Advanced static code analysis for safer and more reliable software.</p>
+            <a href="{% url 'code_editor' %}" class="hero-button">
+                Start Scanning <span>→</span>
+            </a>
+        </div>
+        <div class="hero-decoration">SECURE<br>YOUR CODE</div>
+    </section>
+
+    <section class="dashboard-metrics">
+
+        <article class="metric-card metric-blue">
+            <div class="metric-icon">⌘</div>
+            <div class="metric-info">
+                <span>Total Scans</span>
+                <h2>{{ total_scans }}</h2>
+                <small>Recorded analyses</small>
+            </div>
+        </article>
+
+        <article class="metric-card metric-red">
+            <div class="metric-icon">!</div>
+            <div class="metric-info">
+                <span>Scans With Issues</span>
+                <h2>{{ total_issues }}</h2>
+                <small>Potential security risks</small>
+            </div>
+        </article>
+
+        <article class="metric-card metric-green">
+            <div class="metric-icon">✓</div>
+            <div class="metric-info">
+                <span>Safe Scans</span>
+                <h2>{{ safe_scans }}</h2>
+                <small>No configured findings</small>
+            </div>
+        </article>
+
+        <article class="metric-card metric-purple">
+            <div class="metric-icon">⚠</div>
+            <div class="metric-info">
+                <span>Critical Scans</span>
+                <h2>{{ critical_issues }}</h2>
+                <small>Require review</small>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="dashboard-middle">
+
+        <article class="dashboard-panel severity-panel">
+            <div class="dashboard-panel-heading">
+                <div>
+                    <span class="section-tag">SECURITY BREAKDOWN</span>
+                    <h2>Severity Overview</h2>
+                </div>
+                <span class="panel-icon">◈</span>
+            </div>
+
+            <div class="severity-list">
+                <div class="severity-row">
+                    <span class="severity-dot critical-dot"></span>
+                    <span>Critical</span>
+                    <strong>{{ critical_issues }}</strong>
+                </div>
+                <div class="severity-row">
+                    <span class="severity-dot high-dot"></span>
+                    <span>High</span>
+                    <strong>{{ high_issues }}</strong>
+                </div>
+                <div class="severity-row">
+                    <span class="severity-dot medium-dot"></span>
+                    <span>Medium</span>
+                    <strong>{{ medium_issues }}</strong>
+                </div>
+                <div class="severity-row">
+                    <span class="severity-dot low-dot"></span>
+                    <span>Low</span>
+                    <strong>{{ low_issues }}</strong>
+                </div>
+            </div>
+        </article>
+
+        <article class="dashboard-panel workflow-panel">
+            <div class="dashboard-panel-heading">
+                <div>
+                    <span class="section-tag">COMPILER DESIGN WORKFLOW</span>
+                    <h2>Analysis Pipeline</h2>
+                </div>
+                <span class="panel-icon">⌘</span>
+            </div>
+
+            <div class="workflow-list">
+                <div class="workflow-step">
+                    <span class="workflow-number">01</span>
+                    <div><strong>Lexical Analysis</strong><small>Python tokenization</small></div>
+                    <span class="workflow-check">✓</span>
+                </div>
+                <div class="workflow-step">
+                    <span class="workflow-number">02</span>
+                    <div><strong>Syntax Analysis</strong><small>Abstract Syntax Tree</small></div>
+                    <span class="workflow-check">✓</span>
+                </div>
+                <div class="workflow-step">
+                    <span class="workflow-number">03</span>
+                    <div><strong>Semantic Analysis</strong><small>Basic code checks</small></div>
+                    <span class="workflow-check">✓</span>
+                </div>
+                <div class="workflow-step">
+                    <span class="workflow-number">04</span>
+                    <div><strong>Security Detection</strong><small>Configured vulnerability rules</small></div>
+                    <span class="workflow-check">✓</span>
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="dashboard-panel activity-panel">
+
+        <div class="dashboard-panel-heading">
+            <div>
+                <span class="section-tag">LATEST ANALYSIS</span>
+                <h2>Recent Activity</h2>
+            </div>
+            <a href="{% url 'scan_history' %}" class="panel-link">
+                View All →
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Python File</th>
+                        <th>Date</th>
+                        <th>Findings</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for scan in recent_scans %}
+                    <tr>
+                        <td><strong>{{ scan.file_name }}</strong></td>
+                        <td>{{ scan.created_at|date:"d M Y, H:i" }}</td>
+                        <td>{{ scan.total_issues }}</td>
+                        <td>
+                            <span class="dash-status status-{{ scan.status|slugify }}">
+                                {{ scan.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="table-empty">
+                            No scan activity yet. Start your first scan.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="dashboard-panel quick-actions-panel">
+        <div class="dashboard-panel-heading">
+            <div>
+                <span class="section-tag">GET STARTED</span>
+                <h2>Quick Actions</h2>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <a href="{% url 'code_editor' %}" class="quick-action action-blue">
+                <span>⌘</span>
+                <strong>Scan Python Code</strong>
+                <small>Analyze source code</small>
+            </a>
+            <a href="{% url 'scan_history' %}" class="quick-action action-purple">
+                <span>◷</span>
+                <strong>Scan History</strong>
+                <small>Review previous scans</small>
+            </a>
+            <a href="{% url 'reports' %}" class="quick-action action-green">
+                <span>▤</span>
+                <strong>View Reports</strong>
+                <small>Download PDF reports</small>
+            </a>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

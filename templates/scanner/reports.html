@@ -1,0 +1,159 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Security Reports | SecureCode Analyzer{% endblock %}
+{% block page_heading %}Security Reports{% endblock %}
+
+{% block content %}
+
+<div class="reports-v3">
+
+    <!-- PAGE HEADER -->
+    <section class="page-heading">
+        <span class="section-tag">SECURITY REPORT CENTER</span>
+        <h1>Security Reports</h1>
+        <p>Review completed security scans and download detailed PDF reports.</p>
+    </section>
+
+    <!-- REPORT SUMMARY -->
+    <section class="reports-summary-grid">
+
+        <article class="reports-summary-card">
+            <div class="reports-card-icon">▤</div>
+            <span>Total Reports</span>
+            <strong>{{ total_reports }}</strong>
+            <small>Available scan records</small>
+        </article>
+
+        <article class="reports-summary-card">
+            <div class="reports-card-icon reports-warning">!</div>
+            <span>Reports With Issues</span>
+            <strong class="severity-high">{{ issues_count }}</strong>
+            <small>Scans with detected issues</small>
+        </article>
+
+        <article class="reports-summary-card">
+            <div class="reports-card-icon reports-success">✓</div>
+            <span>Safe Reports</span>
+            <strong class="severity-low">{{ safe_count }}</strong>
+            <small>Scans without detected issues</small>
+        </article>
+
+    </section>
+
+    <!-- REPORT TABLE -->
+    <section class="reports-table-panel">
+
+        <div class="reports-table-heading">
+            <div>
+                <span class="section-tag">GENERATED REPORTS</span>
+                <h2>Report Archive</h2>
+                <p>Download PDF reports for individual analysis sessions.</p>
+            </div>
+
+            <a href="{% url 'code_editor' %}" class="btn scanner-analyze-button">
+                + Analyze Code
+            </a>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="reports-filter">
+            <input
+                type="text"
+                id="reportsSearch"
+                placeholder="Search by file name or report ID..."
+            >
+
+            <select id="reportsStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="safe">Safe</option>
+                <option value="issues found">Issues Found</option>
+                <option value="error">Error</option>
+            </select>
+        </div>
+
+        <!-- TABLE -->
+        <div class="reports-table-wrapper">
+            <table class="reports-table" id="reportsTable">
+
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>File Name</th>
+                        <th>Generated Date</th>
+                        <th>Total Issues</th>
+                        <th>Report Status</th>
+                        <th>Download</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for scan in scans %}
+
+                    <tr>
+                        <td>#{{ scan.id }}</td>
+
+                        <td class="reports-file-name">
+                            {{ scan.file_name }}
+                        </td>
+
+                        <td>{{ scan.created_at|date:"d M Y, h:i A" }}</td>
+
+                        <td>{{ scan.total_issues }}</td>
+
+                        <td>
+                            <span class="reports-status
+                                {% if scan.status == 'Safe' %}reports-safe
+                                {% elif scan.status == 'Issues Found' %}reports-issues
+                                {% else %}reports-error{% endif %}">
+                                {{ scan.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a
+                                href="{% url 'download_report' scan.id %}"
+                                class="reports-download-link"
+                            >
+                                ↓ Download PDF
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="reports-empty-cell">
+                            No reports available yet. Analyze Python code to generate your first report.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+        <p id="reportsNoResults" class="reports-no-results" hidden>
+            No matching reports found.
+        </p>
+
+    </section>
+
+    <!-- REPORT INFORMATION -->
+    <section class="reports-information">
+        <div class="reports-information-icon">PDF</div>
+        <div>
+            <h3>Downloadable Security Reports</h3>
+            <p>
+                Each PDF report contains scan information, analysis statistics,
+                detected vulnerability findings, severity levels and recommended actions.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
