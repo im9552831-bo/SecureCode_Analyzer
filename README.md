@@ -1,192 +1,311 @@
-# SecureCode Analyzer
-## Python-Based Static Code Security Analysis System
+::: {align="center"}
+# 🛡️ SecureCode Analyzer
 
-### 1. Project Description
-SecureCode Analyzer is a web-based application developed using Python and Django to perform static analysis of Python source code. The system identifies potential security vulnerabilities, syntax errors, and basic semantic issues without executing the submitted program.
+### A Python Static Code Analysis Tool for Detecting Common Security Vulnerabilities
 
-The project applies important Compiler Design concepts such as lexical analysis, syntax analysis, Abstract Syntax Tree (AST) generation, and semantic analysis to improve source-code security.
+**Write safer Python code. Detect risky patterns. Understand your code
+before running it.**
 
-### 2. Problem Statement
-Software developers may unknowingly introduce security vulnerabilities into their source code. Manually identifying these weaknesses can be difficult and time-consuming.
+```{=html}
+<p>
+```
+`<img src="https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white" alt="Python">`{=html}
+`<img src="https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white" alt="Django">`{=html}
+`<img src="https://img.shields.io/badge/Analysis-Static-informational" alt="Static analysis">`{=html}
+`<img src="https://img.shields.io/badge/Project-Compiler%20Design-purple" alt="Compiler Design">`{=html}
+```{=html}
+</p>
+```
+:::
 
-SecureCode Analyzer addresses this problem by automatically analyzing Python source code and identifying potential security issues through predefined detection rules.
+------------------------------------------------------------------------
 
-### 3. Objectives
-- To develop a Python-based static code analysis system.
-- To implement lexical analysis and syntax analysis.
-- To generate and analyze Abstract Syntax Trees.
-- To identify potential security vulnerabilities.
-- To classify security issues according to severity.
-- To provide recommendations for improving code security.
-- To maintain scan history and generate security reports.
+## 📌 About the Project
 
-### 4. Technologies Used
+**SecureCode Analyzer** is a web-based Python source-code analysis
+application developed as a Compiler Design academic project. It examines
+submitted Python code without executing it and identifies selected
+coding patterns that may introduce security risks.
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| Django | Web application framework |
-| HTML5 | Frontend structure |
-| CSS3 | User interface design |
-| JavaScript | Frontend interactions |
-| SQLite | Database management |
-| Python Tokenize | Lexical analysis |
-| Python AST | Syntax analysis |
-| ReportLab | PDF report generation |
+The application combines compiler-design concepts---including **lexical
+analysis, syntax analysis, and basic semantic analysis**---with
+rule-based security checks. It presents scan results in a dashboard and
+stores scan history so users can review previous analyses and download
+PDF reports.
 
-### 5. Main Modules
+> **Important:** This project is an educational static-analysis tool.
+> Its findings are heuristic and should be reviewed by a developer; it
+> is not a replacement for a professional security audit.
 
-**1. Dashboard Module**
-- Displays total scans and detected security issues.
-- Shows vulnerability severity statistics.
-- Provides navigation to application modules.
+## ✨ Key Features
 
-**2. Code Scanner Module**
-- Accepts Python source code.
-- Supports Python file uploads.
-- Validates submitted source code.
+  -----------------------------------------------------------------------
+  Feature                             Description
+  ----------------------------------- -----------------------------------
+  🧾 Code Editor                      Submit Python source code for
+                                      analysis
 
-**3. Lexical Analysis Module**
-- Identifies tokens from source code.
-- Extracts token types, values, and positions.
+  📂 File Upload                      Upload Python `.py` files for
+                                      scanning
 
-**4. Syntax Analysis Module**
-- Parses Python source code using AST.
-- Detects syntax errors.
-- Counts AST nodes.
+  🔤 Lexical Analysis                 Extract tokens and token
+                                      information
 
-**5. Semantic Analysis Module**
-- Performs basic semantic checks.
-- Identifies selected unused-variable naming patterns.
-- Detects empty functions containing only `pass`.
+  🌳 Syntax Analysis                  Parse Python code and identify
+                                      syntax errors
 
-**6. Vulnerability Detection Module**
-- Scans source code using predefined security rules.
-- Identifies potentially unsafe coding patterns.
-- Displays findings with line numbers and recommendations.
+  🧠 Basic Semantic Checks            Detect selected code-quality
+                                      patterns
 
-**7. Scan History Module**
-- Stores previous scan records.
-- Allows users to review earlier scan results.
+  🔍 Security Scanning                Check for configured risky code
+                                      patterns
 
-**8. Security Reports Module**
-- Generates downloadable PDF reports.
-- Includes scan information and vulnerability details.
+  🚦 Severity Classification          Categorize findings as Critical,
+                                      High, Medium, or Low where
+                                      applicable
 
-### 6. Security Detection Rules
+  📊 Dashboard                        View scan statistics and recent
+                                      activity
 
-| Rule ID | Vulnerability | Severity |
-|---|---|---|
-| SEC001 | Hardcoded Password | High |
-| SEC002 | Hardcoded API Key | High |
-| SEC003 | Dangerous eval() Usage | Critical |
-| SEC004 | Dangerous exec() Usage | Critical |
-| SEC005 | Unsafe Shell Command | High |
-| SEC006 | Possible SQL Injection | High |
+  🕘 Scan History                     Review previous scans and their
+                                      results
 
-### 7. Compiler Design Concepts
-- **Lexical Analysis:** Converts source code into tokens.
-- **Syntax Analysis:** Checks the grammatical structure of source code using Python AST parsing.
-- **Semantic Analysis:** Performs basic checks on source-code elements.
-- **Static Analysis:** Examines source code without executing it to identify potential security vulnerabilities.
+  📄 PDF Reports                      Download scan reports
+  -----------------------------------------------------------------------
 
-### 8. System Workflow
-1. User opens the application.
-2. User enters Python code or uploads a `.py` file.
-3. The system validates the submitted source code.
-4. Lexical analysis identifies tokens.
-5. Syntax analysis parses the code and generates an AST.
-6. Basic semantic checks are performed.
-7. Security rules analyze the source code.
-8. Vulnerabilities are classified by severity.
-9. Results are stored in the database.
-10. The user can view scan history and download PDF reports.
+## 🔐 Security Rules
 
-### 9. Project Requirements
+The current rule set checks for patterns such as:
 
-**Hardware Requirements**
-- Computer or laptop
-- Minimum 4 GB RAM
-- Minimum 1 GB available storage
-- Internet connection for downloading dependencies
+  Rule ID   Detection                              Severity
+  --------- -------------------------------------- ----------
+  SEC001    Hardcoded Password                     High
+  SEC002    Hardcoded API Key                      High
+  SEC003    Potentially Dangerous `eval()` Usage   Critical
+  SEC004    Potentially Dangerous `exec()` Usage   Critical
+  SEC005    Unsafe Shell Command Pattern           High
+  SEC006    Possible SQL Injection Pattern         High
 
-**Software Requirements**
-- Windows operating system
-- Python 3.12
-- Django framework
-- Visual Studio Code
-- SQLite database
-- Modern web browser
+Detection is based on configured patterns and code inspection. A finding
+indicates a **potential issue**, not proof that the application is
+exploitable. False positives and missed issues are possible.
 
-### 10. Installation and Execution
+## 🧩 Compiler Design Concepts
 
-**Step 1: Clone the repository**
-```bash
+This project demonstrates how selected compiler phases can be used in a
+practical source-code analysis workflow.
+
+1.  **Lexical Analysis** --- reads source code and extracts tokens.
+2.  **Syntax Analysis** --- parses the source using Python's Abstract
+    Syntax Tree (AST) and reports syntax errors.
+3.  **Basic Semantic Analysis** --- performs simple checks on selected
+    code structures.
+4.  **Security Analysis** --- applies rule-based checks to identify
+    potentially unsafe patterns.
+5.  **Result Generation** --- organizes findings and scan information
+    for display and reporting.
+
+## 🔄 How It Works
+
+``` text
+       Python Source Code
+                |
+                v
+       Code Editor / Upload
+                |
+                v
+         Lexical Analysis
+                |
+                v
+          Syntax Analysis
+                |
+                v
+       Basic Semantic Checks
+                |
+                v
+        Security Rule Checks
+                |
+                v
+       Findings & Severity
+                |
+          +-----+------+
+          |            |
+          v            v
+      Dashboard     PDF Report
+          |
+          v
+      Scan History
+```
+
+If the submitted source contains a syntax error, the application reports
+the error rather than continuing with later analysis stages.
+
+## 🛠️ Technology Stack
+
+-   **Language:** Python
+-   **Web Framework:** Django
+-   **Frontend:** HTML, CSS, JavaScript
+-   **Parsing:** Python `tokenize` and `ast` modules
+-   **Database:** SQLite
+-   **PDF Generation:** ReportLab
+-   **Development Environment:** Visual Studio Code
+
+## 📁 Project Structure
+
+``` text
+SecureCode_Analyzer/
+│
+├── analyzer/
+│   └── engine/
+│       ├── lexer.py
+│       ├── parser.py
+│       ├── semantic.py
+│       ├── vulnerability.py
+│       └── rules.py
+│
+├── config/
+│
+├── scanner/
+│   ├── migrations/
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   └── admin.py
+│
+├── templates/
+│   ├── base.html
+│   └── scanner/
+│       ├── dashboard.html
+│       ├── code_editor.html
+│       ├── scan_results.html
+│       ├── scan_history.html
+│       └── reports.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── main.js
+│
+├── reports/
+├── tests/
+├── manage.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+``` bash
 git clone https://github.com/sandeepkuma123s/SecureCode_Analyzer.git
 cd SecureCode_Analyzer
 ```
 
-**Step 2: Create a virtual environment**
-```bash
+### 2. Create a virtual environment
+
+``` bash
 python -m venv venv
 ```
 
-**Step 3: Activate the environment**
-```powershell
+### 3. Activate the virtual environment
+
+**Windows PowerShell:**
+
+``` powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-**Step 4: Install dependencies**
-```bash
+If PowerShell blocks activation, run this in the current terminal and
+try again:
+
+``` powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+``` bash
 python -m pip install -r requirements.txt
 ```
 
-**Step 5: Apply migrations**
-```bash
+### 5. Apply database migrations
+
+``` bash
 python manage.py migrate
 ```
 
-**Step 6: Start the server**
-```bash
+### 6. Start the development server
+
+``` bash
 python manage.py runserver
 ```
 
-**Step 7: Open the application**
+### 7. Open the application
 
+Visit:
+
+``` text
 http://127.0.0.1:8000/
+```
 
-### 11. Advantages
-- Easy-to-use web interface.
-- Automated Python source-code analysis.
-- Identifies multiple categories of potential security issues.
-- Provides severity-based findings.
-- Maintains scan history.
-- Generates downloadable PDF reports.
-- Demonstrates practical compiler design concepts.
+## 🚀 Using the Application
 
-### 12. Limitations
-- Currently supports Python source code.
-- Vulnerability detection relies on predefined rules and heuristics.
-- Some findings may be false positives.
-- Semantic analysis is limited to basic checks.
-- The system does not execute submitted source code.
+1.  Open the SecureCode Analyzer dashboard.
+2.  Navigate to **Code Scanner**.
+3.  Paste Python code or upload a `.py` file.
+4.  Start the scan.
+5.  Review the analysis summary and detected findings.
+6.  Open **Scan History** to revisit earlier scans.
+7.  Use **Security Reports** to download an available PDF report.
 
-### 13. Future Enhancements
-- Support for multiple programming languages.
-- Advanced vulnerability detection algorithms.
-- Improved semantic analysis.
-- Additional security rules.
-- Enhanced reporting and analytics.
-- Integration with external security intelligence services.
+## 🎓 Project Objectives
 
-### 14. Conclusion
-SecureCode Analyzer demonstrates the practical application of Compiler Design concepts in software security. It combines lexical analysis, syntax analysis, AST generation, basic semantic analysis, and static vulnerability detection to identify potential security weaknesses in Python source code.
+-   Demonstrate core compiler-design phases through a practical
+    application.
+-   Analyze Python source code without executing the submitted program.
+-   Identify selected insecure coding patterns.
+-   Present findings in a clear, user-friendly interface.
+-   Maintain scan records and generate downloadable reports.
 
-The system provides a simple interface for analyzing code, reviewing vulnerabilities, maintaining scan history, and generating security reports.
+## ⚠️ Scope & Limitations
 
-### 15. Project Repository
-**GitHub:** https://github.com/sandeepkuma123s/SecureCode_Analyzer
+-   The analyzer uses a limited set of static rules and heuristics.
+-   It does not execute submitted source code.
+-   It does not guarantee detection of every vulnerability.
+-   Some findings may be false positives and require manual review.
+-   It is intended for learning and demonstration, not production
+    security certification.
 
-**Project Title:** SecureCode Analyzer  
-**Domain:** Compiler Design and Software Security  
-**Programming Language:** Python
+## 🔮 Future Enhancements
+
+-   Add more security rules and configurable rule sets.
+-   Improve AST-based data-flow and control-flow analysis.
+-   Add downloadable JSON and CSV reports.
+-   Provide code-line highlighting and remediation suggestions.
+-   Expand automated test coverage.
+-   Add support for more programming languages.
+
+## 👨‍💻 Academic Project
+
+**Project Name:** SecureCode Analyzer\
+**Domain:** Compiler Design / Python Static Code Analysis\
+**Purpose:** Academic learning and demonstration
+
+## 📦 Repository
+
+[View SecureCode Analyzer on
+GitHub](https://github.com/sandeepkuma123s/SecureCode_Analyzer)
+
+------------------------------------------------------------------------
+
+::: {align="center"}
+**Built to explore the connection between Compiler Design and Secure
+Coding.**
+
+⭐ If you find this project useful, consider giving the repository a
+star.
+:::
